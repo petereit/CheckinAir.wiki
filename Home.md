@@ -10,7 +10,7 @@ It then injects a new print_tag javascript function to override the function nor
 
 The webView shouldStartLoadWithRequest function intercepts any navigation requests from the webView. It examines the URL to see if it contains the custom breezeprint:print? protocol. If it does, it pulls the variables from the URL and does a javascript call to pull the nametag_fields array from the webView.
 
-The assign_substitutions function from Breeze's checkin2.js has been ported to Objective-C and lives in the FWCNameTagView and FWCFamilyTagView objects. I only ported the photo-processing portion of that function in the FWCNameTagView, since parent tags don't contain photos. The parent tags may also be missing the code that converts user-defined fields. **[If there's a demand, I can get that working. -- Mark Petereit.]**
+The assign_substitutions function from Breeze's checkin2.js has been ported to Objective-C and lives in the FWCNameTagView and FWCFamilyTagView objects. I only ported the photo-processing portion of that function in the FWCNameTagView, since parent tags don't contain photos. The parent tags may also be missing the code that converts user-defined fields. **_[If there's a demand, I can get that working. -- Mark Petereit.]_**
 
 It then creates a new PDF context to contain the labels,  creates and populates new FWCNameTagView objects for each child label, generates a PDF image of each label and adds them to the PDF context.
 
